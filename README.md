@@ -19,4 +19,5 @@ cd InfraWatch-Self-Healing-Monitor
 chmod +x infrawatch.sh
 ./infrawatch.sh
 ```
-
+## 📸 Terminal Output
+![InfraWatch Output](Screenshot%202026-12-16%20203529.png)
