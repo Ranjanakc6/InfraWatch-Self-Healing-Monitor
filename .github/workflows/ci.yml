@@ -1,11 +1,11 @@
 name: InfraWatch CI Check
 on: [push]
 jobs:
-  bulid-and-test:
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: action/checkout@v4
+      - uses: actions/checkout@v4
       - name: Bash Syntax Check
-        run : bash -n infrawatch.sh
+        run: bash -n infrawatch.sh
       - name: Build Docker Image
         run: docker build -t infrawatch-monitor .
