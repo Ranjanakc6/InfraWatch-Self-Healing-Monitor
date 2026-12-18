@@ -31,4 +31,6 @@ docker run --rm infrawatch-monitor
 ```
 
 ## 📸 Terminal Output
-![InfraWatch Output](Screenshot 2026-12-18 190928.png)
+## 📸 Terminal Output
+![InfraWatch Output](Screenshot%202026-12-18%20190928.png)
+
