@@ -54,7 +54,7 @@ else
     send_discord_alert "$DOWN_MSG"
 
     # Attempt service recovery
-    sudo service "$SERVICE" restart
+    service "$SERVICE" restart
     sleep 2
 
     # Verify recovery via HTTP status

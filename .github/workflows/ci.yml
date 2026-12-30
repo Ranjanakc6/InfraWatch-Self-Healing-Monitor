@@ -1,11 +1,49 @@
-name: InfraWatch CI Check
-on: [push]
+name: InfraWatch CI/CD & Self-Healing Verification
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
 jobs:
-  build-and-test:
+  build-test-and-verify:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Bash Syntax Check
-        run: bash -n infrawatch.sh
-      - name: Build Docker Image
-        run: docker build -t infrawatch-monitor .
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Validate Bash Script Syntax (CI)
+        run: |
+          bash -n infrawatch.sh
+          echo "✅ Bash syntax check passed!"
+
+      - name: Build & Start Docker Compose Stack
+        run: |
+          docker compose up -d --build
+          sleep 10
+          docker compose ps
+
+      - name: Verify Initial Website Health (HTTP 200)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080)
+          echo "Initial HTTP Status: $STATUS"
+          if [ "$STATUS" -ne 200 ]; then exit 1; fi
+
+      - name: Simulate Nginx Crash & Verify Self-Healing Recovery
+        run: |
+          echo "Simulating Nginx crash inside container..."
+          docker exec infrawatch-app pkill -9 nginx
+          echo "Waiting 20 seconds for InfraWatch auto-recovery..."
+          sleep 20
+          NEW_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080)
+          echo "Post-Recovery HTTP Status: $NEW_STATUS"
+          docker logs --tail 15 infrawatch-app
+          if [ "$NEW_STATUS" -ne 200 ]; then
+            echo "❌ Self-healing failed!"
+            exit 1
+          fi
+          echo "✅ Self-healing verified! Nginx recovered automatically."
