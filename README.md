@@ -1,35 +1,30 @@
-# 🛡️ InfraWatch — Self-Healing Linux Server Monitor
+# 🛡️ InfraWatch v2.0 — Automated CI/CD & Self-Healing Server Monitor
 
-An automated Bash monitoring, alerting, and self-healing tool built for Ubuntu Linux servers to track system resources, verify live HTTP availability, rotate logs, and automatically recover crashed web services (Nginx), complete with **Docker containerization** and a **GitHub Actions CI pipeline**.
+An end-to-end DevOps monitoring, alerting, and self-healing system built on Ubuntu Linux. It tracks CPU, RAM, and disk usage, auto-recovers crashed Nginx processes, visualizes live metrics via **Prometheus & Grafana**, and verifies every commit through an automated **GitHub Actions CI/CD pipeline**.
 
-## 🚀 Key Features
-- **Resource & Threshold Monitoring:** Tracks real-time CPU load, RAM utilization, and root disk usage (`df -h`), triggering alerts when disk usage crosses `80%`.
-- **HTTP Health & Self-Healing Recovery:** Probes `http://localhost` via `curl` for an `HTTP 200` status and automatically restarts `nginx` if downtime is detected.
-- **Instant Discord Alerts:** Sends real-time downtime, recovery, and disk warning alerts via Discord Webhook API.
-- **Automated Log Rotation:** Compresses logs exceeding `1MB` into timestamped `.tar.gz` archives to prevent disk exhaustion.
-- **Containerized & CI-Verified:** Packaged with a `Dockerfile` (`ubuntu:24.04`) and validated automatically via **GitHub Actions** (`bash -n` + `docker build`).
+## 🏗️ Architecture & Stack
+- **OS & Scripting:** Ubuntu Linux, Bash (`awk`, `curl`, `tar`, `free`, `df`, `service`)
+- **Web & Alerting:** Nginx, Discord Webhook API, Automated `.tar.gz` Log Rotation
+- **Containers:** Docker, Docker Compose (Multi-container orchestration)
+- **Observability:** Prometheus, Node Exporter, Grafana (Port `3000`)
+- **CI/CD:** Git, GitHub Actions (Syntax checks, stack build & live crash recovery tests)
 
-## 🛠️ Tech Stack
-- **OS & Scripting:** Linux (Ubuntu), Bash (`awk`, `curl`, `tar`, `free`, `df`, `service`)
-- **Web Server & Alerting:** Nginx, Discord Webhook API
-- **Containerization & CI/CD:** Docker, Git, GitHub Actions
-
-## ⚙️ How to Run
-
-### Option 1: Direct Linux Execution
+## 🚀 Quick Start (Multi-Container Stack)
 ```bash
-git clone https://github.com
+git clone https://github.com/Ranjanakc6/InfraWatch-Self-Healing-Monitor.git
 cd InfraWatch-Self-Healing-Monitor
-chmod +x infrawatch.sh
-./infrawatch.sh
+docker compose up -d --build
 ```
+- **Web App (Nginx):** `http://localhost:8080`
+- **Prometheus:** `http://localhost:9090`
+- **Grafana Dashboard:** `http://localhost:3000` (Default: `admin` / `admin`)
 
-### Option 2: Run with Docker
+## 🧪 Self-Healing Verification
 ```bash
-docker build -t infrawatch-monitor .
-docker run --rm infrawatch-monitor
+docker exec infrawatch-app pkill -9 nginx
+docker logs -f infrawatch-app
 ```
+InfraWatch detects `HTTP 000` downtime and restarts Nginx automatically within 15 seconds.
 
-## 📸 Terminal Output
-![InfraWatch Output](Screenshot%202026-12-18%20190928.png)
-
+## 📸 Output
+![InfraWatch Terminal Output](Screenshot%202026-12-18%20190928.png)
