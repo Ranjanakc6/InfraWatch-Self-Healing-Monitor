@@ -11,7 +11,7 @@ BACKUP_DIR="$LOG_DIR/backups"
 SERVICE="nginx"
 URL="http://localhost"
 DISK_THRESHOLD=80
-DISCORD_WEBHOOK_URL="YOUR_DISCORD_WEBHOOK_URL_HERE"
+DISCORD_WEBHOOK_URL="${DISCORD_WEBHOOK_URL:-}"
 
 # Create log and backup directories if they don't exist
 mkdir -p "$LOG_DIR" "$BACKUP_DIR"
