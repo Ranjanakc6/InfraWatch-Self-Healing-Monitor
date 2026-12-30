@@ -52,5 +52,5 @@ graph TD
         GRAF --- VOL
     end
 
-    SCRIPT -- "3. Alert & Recovery Webhookk" --> DISCORD[🚨 Discord Channel]
+    SCRIPT -- "3. Alert & Recovery Webhookkk" --> DISCORD[🚨 Discord Channel]
 ```
