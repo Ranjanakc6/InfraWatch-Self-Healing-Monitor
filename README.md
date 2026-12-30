@@ -10,7 +10,7 @@ Automated Linux server health monitor and Nginx recovery system built with **Bas
 
 ## ⚡ Quick Start
 ```bash
-git clone https://github.com
+git clone https://github.com/Ranjanakc6/InfraWatch-Self-Healing-Monitor.git
 cd InfraWatch-Self-Healing-Monitor
 docker compose up -d --build
 ```
@@ -52,5 +52,5 @@ graph TD
         GRAF --- VOL
     end
 
-    SCRIPT -- "3. Alert & Recovery Webhookkk" --> DISCORD[🚨 Discord Channel]
+    SCRIPT -- "3. Alert & Recovery Webhook" --> DISCORD[🚨 Discord Channel]
 ```
