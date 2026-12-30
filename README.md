@@ -22,3 +22,35 @@ docker compose up -d --build
 
 ### 2. Grafana Infrastructure Dashboard
 ![Grafana Dashboard](grafana-dashboard.png)
+
+## 🏗️ System Architecture
+
+```mermaid
+graph TD
+    subgraph CI/CD Pipeline [GitHub Actions CI/CD]
+        GH[GitHub Push / PR] --> LINT[Bash Syntax Check]
+        LINT --> BUILD[Docker Compose Build]
+        BUILD --> CHAOS[Chaos Test: pkill -9 nginx]
+        CHAOS --> VERIFY[Verify HTTP 200 Auto-Recovery]
+    end
+
+    subgraph Docker Environment [Docker Compose Stack]
+        subgraph App Container [infrawatch-app :8080]
+            NGINX[Nginx Web Server :80]
+            SCRIPT[infrawatch.sh Monitor Loop]
+            SCRIPT -- "1. Health Check (curl)" --> NGINX
+            SCRIPT -- "2. Auto-Restart on Failure" --> NGINX
+        end
+
+        NE[Node Exporter :9100]
+        PROM[Prometheus :9090]
+        GRAF[Grafana :3000]
+        VOL[(grafana-storage Volume)]
+
+        PROM -- "Scrapes Metrics (15s)" --> NE
+        GRAF -- "Queries Data" --> PROM
+        GRAF --- VOL
+    end
+
+    SCRIPT -- "3. Alert & Recovery Webhook" --> DISCORD[🚨 Discord Channel]
+```
